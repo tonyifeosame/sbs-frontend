@@ -45,8 +45,8 @@ jobs:
       - name: Spec copy and generated types in sync
         run: npm run api:check
       - name: Repository guards (FG-5 c, palette, spec provenance)
-        # The Phase 0 closing PR adds --require-pinned (api/SOURCE must be pinned).
-        run: node scripts/ci-guards.mjs
+        # Phase 0 exit: api/SOURCE must be pinned to a commit on backend main.
+        run: node scripts/ci-guards.mjs --require-pinned
       - name: Token contrast (WCAG AA)
         run: npm run tokens:contrast
       - name: Formatting
