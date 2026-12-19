@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SBS">
+  <!-- Interim text-mark favicon (W3-D23 open: provisional, not a brand decision). -->
+  <rect width="64" height="64" rx="12" fill="#2563eb"/>
+  <text x="32" y="41" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="22" font-weight="700" fill="#ffffff">SBS</text>
+</svg>

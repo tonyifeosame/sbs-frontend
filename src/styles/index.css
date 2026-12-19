@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+
+/* FG-5: never scan the legacy quarantine or the guard fixtures for classes. */
+@source not "../../legacy";
+@source not "../../guard-fixtures";
+@source not "../../docs";
