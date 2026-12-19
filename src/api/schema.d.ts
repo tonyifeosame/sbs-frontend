@@ -37,7 +37,8 @@ export interface paths {
          *     required: it must be reachable, pass the wrong-database guard and be
          *     migrated to at least the version this binary embeds. Redis and object
          *     storage report `degraded` or `not_configured` without failing readiness
-         *     in Rd 0.
+         *     in Rd 0. The result is computed at most once every 5 seconds and shared
+         *     by all callers, so it may lag a dependency change by up to 5 seconds.
          */
         get: operations["getReadiness"];
         put?: never;
