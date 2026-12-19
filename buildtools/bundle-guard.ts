@@ -39,7 +39,9 @@ export function bundleGuard(): Plugin {
       if (ids.length === 0) this.error('sbs-bundle-guard: no module ids found; cannot verify the bundle');
       const hits = findForbiddenModules(ids);
       if (hits.length > 0) {
-        this.error(`sbs-bundle-guard (FG-7): forbidden modules in the production bundle:\n${hits.join('\n')}`);
+        this.error(
+          `sbs-bundle-guard (FG-7): forbidden modules in the production bundle:\n${hits.join('\n')}`,
+        );
       }
     },
   };
