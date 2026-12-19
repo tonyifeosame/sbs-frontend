@@ -11,12 +11,14 @@ only through a client generated from the backend's OpenAPI document.
 Phase 0 is a **foundation and shell only**: no product screen is built yet.
 
 **Routes.** Exactly three exist (guard FG-6):
+
 - `/`: a placeholder;
 - `/status`: System Status, the only working feature (it shows the API's
   readiness checks, version and commit);
 - `*`: not found.
 
 **Other parts of the foundation:**
+
 - the three-column shell, using provisional design tokens;
 - the generated API client;
 - the guard rules FG-0 to FG-8;
@@ -39,14 +41,14 @@ from `sbs-backend` with `go tool task run:api`. Without a database,
 green needs the database bootstrap, which is approval AP-6 (see
 `sbs-backend/docs/runbooks/database-bootstrap.md`).
 
-| Script | Purpose |
-|---|---|
-| `lint`, `typecheck`, `test`, `build`, `format:check` | The usual checks. `build` includes the FG-7 bundle guard |
-| `guards:selftest` | Proves that every guard rule fires on its fixture in `guard-fixtures/` |
-| `guards:ci` | FG-5 (c), the palette-class ban and spec provenance (`--require-pinned` at Phase 0 exit) |
-| `tokens:contrast` | WCAG AA contrast of every text token pair |
-| `api:sync -- <backend-ref>` | Copies `openapi.yaml` from `../sbs-backend` and records `api/SOURCE` |
-| `api:gen` / `api:check` | Regenerate `src/api/schema.d.ts` / fail on drift |
+| Script                                               | Purpose                                                                                  |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `lint`, `typecheck`, `test`, `build`, `format:check` | The usual checks. `build` includes the FG-7 bundle guard                                 |
+| `guards:selftest`                                    | Proves that every guard rule fires on its fixture in `guard-fixtures/`                   |
+| `guards:ci`                                          | FG-5 (c), the palette-class ban and spec provenance (`--require-pinned` at Phase 0 exit) |
+| `tokens:contrast`                                    | WCAG AA contrast of every text token pair                                                |
+| `api:sync -- <backend-ref>`                          | Copies `openapi.yaml` from `../sbs-backend` and records `api/SOURCE`                     |
+| `api:gen` / `api:check`                              | Regenerate `src/api/schema.d.ts` / fail on drift                                         |
 
 ## Layout
 
@@ -72,6 +74,7 @@ and to **redesign** what doesn't fit. ([ADR 0001](docs/adr/0001-hybrid-frontend.
 records it.)
 
 **What was preserved:**
+
 - The whole legacy CRA source tree, moved with `git mv` (history kept) to
   `legacy/cra-2025/`, together with the bookmaker logo files.
 - The recognisable visual elements, as semantic design tokens:
@@ -81,6 +84,7 @@ records it.)
   - radii, card styling and the three-column layout.
 
 **Where the references live:**
+
 - `docs/legacy-ui/inventory.md` lists every legacy file with its treatment.
 - `docs/legacy-ui/screens/` has one brief per legacy screen.
 - `docs/legacy-ui/design-tokens.md` maps each legacy class to a token and a value.
@@ -90,6 +94,7 @@ records it.)
   legacy one.
 
 **Rules:**
+
 - **Legacy code is never imported, built, linted or shipped.** Guard FG-5
   enforces this: the import ban, the tsconfig, ESLint, Vitest and Tailwind
   exclusions, no package files in the quarantine, and no registered asset in
