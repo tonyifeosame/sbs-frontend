@@ -41,14 +41,14 @@ from `sbs-backend` with `go tool task run:api`. Without a database,
 green needs the database bootstrap, which is approval AP-6 (see
 `sbs-backend/docs/runbooks/database-bootstrap.md`).
 
-| Script                                               | Purpose                                                                                  |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `lint`, `typecheck`, `test`, `build`, `format:check` | The usual checks. `build` includes the FG-7 bundle guard                                 |
-| `guards:selftest`                                    | Proves that every guard rule fires on its fixture in `guard-fixtures/`                   |
-| `guards:ci`                                          | FG-5 (c), the palette-class ban and spec provenance (`--require-pinned` at Phase 0 exit) |
-| `tokens:contrast`                                    | WCAG AA contrast of every text token pair                                                |
-| `api:sync -- <backend-ref>`                          | Copies `openapi.yaml` from `../sbs-backend` and records `api/SOURCE`                     |
-| `api:gen` / `api:check`                              | Regenerate `src/api/schema.d.ts` / fail on drift                                         |
+| Script                                               | Purpose                                                                                                                                                                                        |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lint`, `typecheck`, `test`, `build`, `format:check` | The usual checks. `build` includes the FG-7 bundle guard, which also fails if source maps are emitted (production builds have none until an error-reporting vendor, W3-D12, needs hidden maps) |
+| `guards:selftest`                                    | Proves that every guard rule fires on its fixture in `guard-fixtures/`                                                                                                                         |
+| `guards:ci`                                          | FG-5 (c), the palette-class ban and spec provenance (`--require-pinned` at Phase 0 exit)                                                                                                       |
+| `tokens:contrast`                                    | WCAG AA contrast of every text token pair                                                                                                                                                      |
+| `api:sync -- <backend-ref>`                          | Copies `openapi.yaml` from `../sbs-backend` and records `api/SOURCE`                                                                                                                           |
+| `api:gen` / `api:check`                              | Regenerate `src/api/schema.d.ts` / fail on drift                                                                                                                                               |
 
 ## Layout
 

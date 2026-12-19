@@ -17,7 +17,11 @@ export default defineConfig({
     },
   },
   preview: { host: '127.0.0.1', port: 4173, strictPort: true },
-  build: { sourcemap: true },
+  // No source maps in the production build: nothing consumes them yet (the
+  // error-reporting vendor is W3-D12, open) and public maps would publish the
+  // full source. When a vendor is chosen, switch to 'hidden' and upload the
+  // maps to it from CI instead of serving them. The FG-7 guard enforces this.
+  build: { sourcemap: false },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
