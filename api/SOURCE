@@ -1,0 +1,6 @@
+status: provisional
+repository: github.com/tonyifeosame/sbs-backend
+ref: ws03/phase0-foundations
+commit: 247454be900384898b3abb95a6f67a46a8177e54
+path: api/openapi.yaml
+sha256: 49f8491d43f9739068a6842b80083b792bc4d526b603f9fc57771172bba40ce7
