@@ -1,7 +1,7 @@
 # Phase 0 visual review: new shell compared with the legacy shell
 
-Task 0.19 acceptance evidence (FD-1, FD-1.2). **Status: awaiting PO sign-off.** The sign-off
-does **not** finalise the brand: W3-D22 (colour), W3-D23 (logo, typography) and W3-D26
+Task 0.19 acceptance evidence (FD-1, FD-1.2). **Status: review done (2026-12-19); awaiting the owner's
+sign-off on the screenshots below.** The sign-off does **not** finalise the brand: W3-D22 (colour), W3-D23 (logo, typography) and W3-D26
 (responsive and accessibility targets) stay open, and every value below is provisional.
 
 Legacy sources compared:
@@ -34,14 +34,58 @@ New sources: `src/app/shell/*`, `src/styles/tokens.css`, `src/components/ui/*`.
 
 ## Screenshots
 
-- **New shell:** none yet. Screenshots come from the new dev server
-  (`npm run dev`, `http://127.0.0.1:5173/` and `/status`), taken by the reviewer
-  at sign-off time at three widths: 1280 px, 900 px and 400 px.
-- **Legacy:** none supplied. They are optional (FD-1.3, W3-D21). The legacy
-  app is not started to capture them.
+Taken on 2026-12-19 from the dev server (`http://127.0.0.1:5173`, proxying to the
+local API against a disposable, migrated database) with headless Microsoft Edge
+at three widths: 390 px (mobile), 900 px (tablet) and 1440 px (desktop). They
+are kept outside the repository (binary evidence), in
+`C:\sbs\SBS-PHASE-0-evidence\visual-review\`:
+
+| Screen | Files |
+|---|---|
+| Home shell | `home-{mobile,tablet,desktop}.png` |
+| Mobile navigation (menu open) | `nav-mobile-open.png` |
+| System Status, ready (live API, database ok) | `status-ready-{mobile,tablet,desktop}.png` |
+| Loading (response delayed) | `status-loading-desktop.png` |
+| Not ready (503 problem: database failing, Redis degraded) | `status-not-ready-desktop.png` |
+| Ready with a degraded optional dependency | `status-degraded-desktop.png` |
+| API unreachable (network error) | `status-network-error-desktop.png` |
+| Not found | `not-found-desktop.png` |
+| Keyboard focus | `keyboard-focus-desktop.png` |
+
+Legacy screenshots: none supplied. They are optional (FD-1.3, W3-D21), and the
+legacy app is not started to capture them.
+
+## Review (2026-12-19)
+
+Automated: axe-core 4 (WCAG 2.0/2.1 A and AA plus best practice) found **no
+violations** on home, status and not-found at all three widths; `npm run
+tokens:contrast` passes all 15 text pairs. Keyboard: every link and button
+shows a 2 px indigo (`accent`) focus outline; the mobile menu button toggles
+`aria-expanded`; one `main`, one `nav` and one `h1` per page; `lang="en"`.
+
+Matches the brand direction (provisional values):
+- SureBetSlips text wordmark in brand blue; blue primary, indigo focus;
+- grey neutrals (canvas, borders, muted text), white cards with rounded
+  corners and a light shadow;
+- semantic status pills (OK green, Failing red, Degraded amber, Not
+  configured grey), always with a text label;
+- three columns on desktop, two on tablet (rail hidden), a top bar with a menu
+  on mobile.
+
+Polish items (not blocking; for the Rd 1 shell work):
+1. The gap between the wordmark and the first navigation item is tight: the
+   "Home" focus ring overlaps the wordmark's baseline.
+2. Navigation items are indented relative to the wordmark and widely spaced.
+3. The loading state is a 16 px spinner only (its label is screen-reader
+   text); a visible "Checking the API…" line would help.
+4. The home page and the right rail are Phase 0 placeholders.
+
+Still provisional, not decided by this sign-off: the colour values (W3-D22),
+the logo and typeface (W3-D23: system font stack, text wordmark) and the
+responsive and accessibility targets (W3-D26).
 
 ## Sign-off
 
 | Role | Name | Date | Decision |
 |---|---|---|---|
-| PO | — | — | pending |
+| Owner (PO) | — | — | pending: the review and screenshots are ready (2026-12-19); the decision is the owner's |
