@@ -1,6 +1,6 @@
-status: provisional
+status: pinned
 repository: github.com/tonyifeosame/sbs-backend
-ref: ws03/phase0-foundations
-commit: 5ee512231124cbea00a8451514cb1158d6bca43e
+ref: 0f1e9fb096c45bd7fda6b16a9b67b37e6300c02d
+commit: 0f1e9fb096c45bd7fda6b16a9b67b37e6300c02d
 path: api/openapi.yaml
 sha256: 3e2d24f8ec94d9845de748fe3c81a43fc90fac37bec3ea04d63c7e976d8bd416
