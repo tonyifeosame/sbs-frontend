@@ -23,3 +23,11 @@ yarn-debug.log*
 yarn-error.log*
 .idea
 .vscode
+
+# Vite build output
+dist/
+
+# Environment variables (never commit real values; .env.example is the template)
+.env
+.env.*
+!.env.example
