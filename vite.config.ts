@@ -2,7 +2,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { bundleGuard } from './build/bundle-guard.ts';
+import { bundleGuard } from './buildtools/bundle-guard.ts';
 
 // Same-origin API (W3-D24, provisional): the dev server proxies /api to the
 // local Go API, so the browser never makes cross-origin requests.
@@ -21,7 +21,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
-    include: ['src/**/*.test.{ts,tsx}', 'build/**/*.test.ts', 'scripts/**/*.test.mjs'],
+    include: ['src/**/*.test.{ts,tsx}', 'buildtools/**/*.test.ts', 'scripts/**/*.test.mjs'],
     exclude: ['legacy/**', 'guard-fixtures/**', 'node_modules/**', 'dist/**'],
     restoreMocks: true,
   },
