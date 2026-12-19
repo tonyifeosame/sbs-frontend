@@ -1,10 +1,16 @@
+import { useState } from 'react';
+import { RouterProvider } from 'react-router';
+import { ErrorBoundary } from './ErrorBoundary';
 import { AppProviders } from './providers';
+import { createAppRouter } from './router';
 
-/** Phase 0 foundation (task 0.11a): providers only; routes arrive in task 0.11b. */
 export default function App() {
+  const [router] = useState(createAppRouter);
   return (
-    <AppProviders>
-      <main />
-    </AppProviders>
+    <ErrorBoundary>
+      <AppProviders>
+        <RouterProvider router={router} />
+      </AppProviders>
+    </ErrorBoundary>
   );
 }

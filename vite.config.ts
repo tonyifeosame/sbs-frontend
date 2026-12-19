@@ -24,5 +24,7 @@ export default defineConfig({
     include: ['src/**/*.test.{ts,tsx}', 'buildtools/**/*.test.ts', 'scripts/**/*.test.mjs'],
     exclude: ['legacy/**', 'guard-fixtures/**', 'node_modules/**', 'dist/**'],
     restoreMocks: true,
+    // Node's fetch needs absolute URLs; tests use a fixed origin that MSW intercepts.
+    env: { VITE_API_BASE_URL: 'http://api.test/api/v1' },
   },
 });
