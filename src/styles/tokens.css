@@ -1,0 +1,61 @@
+/*
+ * Semantic design tokens (task 0.19; Readiness §11.3; FD-1.2).
+ *
+ * Every value is PROVISIONAL. The legacy identity is limited and inconsistent;
+ * these tokens keep its recognisable elements without finalising the brand:
+ *   - brand / accent colours: W3-D22 [OPEN]
+ *   - typography and logo:    W3-D23 [OPEN]
+ *   - responsive targets:     W3-D26 [OPEN]
+ * Traceability (legacy class -> token -> value): docs/legacy-ui/design-tokens.md.
+ * Contrast of text pairs: npm run tokens:contrast.
+ *
+ * Tailwind v4: tokens in @theme become utilities (bg-brand, text-text-muted,
+ * rounded-card, shadow-card, w-nav, max-w-content ...). The default palette is
+ * removed (--color-*: initial) so that only semantic colours exist.
+ */
+@theme {
+  --color-*: initial;
+
+  /* Brand direction: blue + indigo, both provisional (W3-D22). */
+  --color-brand: #2563eb; /* blue-600: wordmark, navigation, primary actions */
+  --color-brand-strong: #1d4ed8; /* blue-700: hover/active of brand */
+  --color-on-brand: #ffffff; /* text on brand backgrounds */
+  --color-accent: #4f46e5; /* indigo-600: focus rings, secondary emphasis */
+
+  /* Neutrals (preserved elements). */
+  --color-surface: #ffffff; /* cards, columns */
+  --color-canvas: #f3f4f6; /* page background, hover surface */
+  --color-border: #e5e7eb; /* dividers */
+  --color-border-strong: #d1d5db; /* inputs */
+  --color-text: #1f2937; /* body text */
+  --color-text-muted: #4b5563; /* secondary text */
+  --color-text-subtle: #6b7280; /* large or non-essential text only */
+
+  /* Status (slip outcomes and system checks). */
+  --color-status-won: #15803d;
+  --color-status-won-bg: #f0fdf4;
+  --color-status-lost: #b91c1c;
+  --color-status-lost-bg: #fef2f2;
+  --color-status-pending: #854d0e; /* yellow-800: darkened from legacy yellow-700 for AA */
+  --color-status-pending-bg: #fefce8;
+  --color-status-void: #4b5563;
+  --color-status-void-bg: #f3f4f6;
+
+  /* Shape and depth (preserved elements). */
+  --radius-control: 0.375rem;
+  --radius-card: 0.5rem;
+  --radius-pill: 9999px;
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-raised: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+  /* Typography: system stack, no web font (W3-D23). */
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Layout (preserved three-column pattern; mobile-first collapse W3-D26). */
+  --spacing-nav: 16rem; /* left navigation (legacy w-64) */
+  --spacing-rail: 20rem; /* right rail (legacy w-80) */
+  --container-content: 42rem; /* centre column (legacy max-w-2xl) */
+  --breakpoint-md: 48rem; /* below: navigation becomes a top bar */
+  --breakpoint-lg: 64rem; /* below: right rail hidden */
+}

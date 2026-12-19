@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@source not "../../legacy";
+@source not "../../guard-fixtures";
+@source not "../../docs";
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background-color: var(--color-canvas);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}

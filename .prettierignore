@@ -1,0 +1,7 @@
+legacy/
+docs/
+dist/
+node_modules/
+package-lock.json
+src/api/schema.d.ts
+api/openapi.yaml

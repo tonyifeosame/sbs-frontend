@@ -1,0 +1,84 @@
+# Frontend CI (plan Task 0.16; guard rules Readiness §11.6.1). Written in
+# Phase 0 but not active: pushing it is AP-3, running Actions AP-8, branch
+# protection AP-9; none is approved.
+name: frontend-ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Actions are pinned to full commit SHAs (the comment names the release; it is
+# the commit the major tag pointed to on 2026-12-19). Dependabot's
+# github-actions ecosystem proposes updates.
+
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Lint (FG-0 to FG-5)
+        run: npm run lint
+      - name: Guard rule self-test
+        run: npm run guards:selftest
+      - name: Type-check
+        run: npm run typecheck
+      - name: Tests (FG-6 routes, FG-8 fields, logger redaction)
+        run: npm test -- --run
+      - name: Build (FG-7 bundle check runs inside)
+        run: npm run build
+      - name: Spec copy and generated types in sync
+        run: npm run api:check
+      - name: Repository guards (FG-5 c, palette, spec provenance)
+        # The Phase 0 closing PR adds --require-pinned (api/SOURCE must be pinned).
+        run: node scripts/ci-guards.mjs
+      - name: Token contrast (WCAG AA)
+        run: npm run tokens:contrast
+      - name: Formatting
+        run: npm run format:check
+      - name: npm audit (high and above)
+        # Blocking for production dependencies. Dev-only advisories are
+        # reviewed and listed in docs/ci/audit-allowlist.md, never silenced.
+        run: npm audit --omit=dev --audit-level=high
+
+  audit-dev:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    continue-on-error: true # non-blocking by design; see docs/ci/audit-allowlist.md
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
