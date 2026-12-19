@@ -1,0 +1,18 @@
+# Dependency update proposals (plan Task 0.16). Inactive until pushed (AP-3).
+# The legacy quarantine has no package.json, so it is never scanned.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom', 'react-router']
+      lint:
+        patterns: ['eslint', '@eslint/*', 'typescript-eslint', 'eslint-plugin-*', '@eslint-community/*']
+      test:
+        patterns: ['vitest', '@testing-library/*', 'jsdom', 'msw']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
